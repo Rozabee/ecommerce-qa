@@ -22,6 +22,7 @@ def test_get_nonexistent_product(session, base_url):
     product = response.json() if response.text else None
     assert product is None, "Expected null/empty for nonexistent product ID"
 
+
 def test_create_product_missing_fields(session, base_url):
     response = session.post(f"{base_url}/products", json={})
     data = response.json()
